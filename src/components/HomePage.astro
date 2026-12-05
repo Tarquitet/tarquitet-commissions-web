@@ -1,0 +1,106 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from './Hero.astro';
+import TOSSection from './TOSSection.tsx';
+import PortfolioGallery from './PortfolioGallery.tsx';
+import PricingSection from './PricingSection.tsx';
+import GuidelinesSection from './GuidelinesSection';
+import AboutArtist from './AboutArtist.tsx';
+import { getTranslations, type Locale } from '../i18n/translations';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+---
+
+<Layout title={t.seo.title} description={t.seo.description} lang={lang}>
+    <Hero lang={lang} />
+
+    <main class="space-y-40 pb-32">
+        <section id="portfolio" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-on-scroll">
+            <div class="flex flex-col mb-16 border-b border-brand-red/20 pb-6">
+                <h3 class="text-brand-red font-black tracking-tighter text-4xl md:text-5xl uppercase italic break-words">
+                    {t.sections.portfolioTitle}
+                </h3>
+                <p class="text-brand-light/70 mt-4 text-sm md:text-base max-w-3xl leading-relaxed">
+                    {t.sections.portfolioDescription}
+                </p>
+            </div>
+
+            <PortfolioGallery lang={lang} client:visible />
+        </section>
+
+        <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-on-scroll">
+            <div class="flex flex-col mb-16 border-b border-brand-red/20 pb-6">
+                <h3 class="text-brand-red font-black tracking-tighter text-4xl md:text-5xl uppercase italic break-words">
+                    {t.sections.aboutTitle}
+                </h3>
+                <p class="text-brand-light/70 mt-4 text-sm md:text-base max-w-3xl leading-relaxed">
+                    {t.sections.aboutDescription}
+                </p>
+            </div>
+
+            <AboutArtist lang={lang} client:visible />
+        </section>
+
+        <section id="pricing" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-on-scroll">
+            <div class="flex flex-col mb-16 border-b border-brand-red/20 pb-6">
+                <h3 class="text-brand-red font-black tracking-tighter text-4xl md:text-5xl uppercase italic break-words">
+                    {t.sections.pricingTitle}
+                </h3>
+                <p class="text-brand-light/70 mt-4 text-sm md:text-base max-w-3xl leading-relaxed">
+                    {t.sections.pricingDescription}
+                </p>
+            </div>
+
+            <PricingSection lang={lang} client:visible />
+        </section>
+
+        <section id="rules" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-on-scroll">
+            <div class="flex flex-col mb-16 border-b border-brand-red/20 pb-6">
+                <h3 class="text-brand-red font-black tracking-tighter text-4xl md:text-5xl uppercase italic break-words">
+                    {t.sections.guidelinesTitle}
+                </h3>
+                <p class="text-brand-light/70 mt-4 text-sm md:text-base max-w-3xl leading-relaxed">
+                    {t.sections.guidelinesDescription}
+                </p>
+            </div>
+
+            <GuidelinesSection lang={lang} client:visible />
+        </section>
+
+        <section id="tos" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-on-scroll">
+            <div class="flex flex-col mb-16 border-b border-brand-red/20 pb-6">
+                <h3 class="text-brand-red font-black tracking-tighter text-4xl md:text-5xl uppercase italic break-words">
+                    {t.sections.tosTitle}
+                </h3>
+                <p class="text-brand-light/70 mt-4 text-sm md:text-base max-w-3xl leading-relaxed">
+                    {t.sections.tosDescription}
+                </p>
+            </div>
+
+            <TOSSection lang={lang} client:visible />
+        </section>
+
+        <section id="form" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-32 mb-10 reveal-on-scroll">
+            <div class="bg-[#050000] border border-brand-red/30 p-12 text-center relative overflow-hidden group">
+                <div class="absolute inset-0 bg-brand-red/5 group-hover:bg-brand-red/10 transition-colors duration-500"></div>
+                <div class="absolute -top-24 -right-24 w-48 h-48 bg-brand-red/20 blur-[60px] rounded-full"></div>
+
+                <h3 class="text-3xl md:text-5xl font-black text-white uppercase italic mb-4 relative z-10">
+                  {t.callToAction.title}
+                </h3>
+                <p class="text-brand-light/60 text-sm tracking-widest mb-10 relative z-10 uppercase">
+                  {t.callToAction.availability}
+                </p>
+
+                <a href="https://forms.gle/QLrFdUaHsva3t8Dg8" target="_blank" rel="noopener noreferrer" class="relative z-10 inline-flex items-center gap-3 px-12 py-5 bg-brand-red text-white font-black text-lg tracking-[0.2em] uppercase hover:scale-105 hover:shadow-[0_0_40px_rgba(220,38,38,0.8)] transition-all duration-300">
+                    🚀 {t.callToAction.request}
+                </a>
+            </div>
+        </section>
+    </main>
+</Layout>

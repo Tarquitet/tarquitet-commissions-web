@@ -4,6 +4,7 @@ import SecurityWatermark from './SecurityWatermark';
 import { getImagePath } from '../utils/formatters';
 import FadeImage from './FadeImage';
 import React from 'react';
+import { getTranslations, type Locale } from '../i18n/translations';
 
 // CACHÉ DE VUELO: Evita que cambien de ruta a mitad de camino
 const transformCache = new Map();
@@ -26,7 +27,8 @@ const getCardTransform = (index: number) => {
   return transformCache.get(index);
 };
 
-export default function HeroPipeline() {
+export default function HeroPipeline({ lang }: { lang: Locale }) {
+  const t = getTranslations(lang);
   const [deck, setDeck] = useState<string[]>([]);
   const [step, setStep] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
@@ -83,13 +85,14 @@ export default function HeroPipeline() {
               index={absoluteIndex}
               currentStep={step}
               src={deck[absoluteIndex % deck.length]}
+              alt={t.header.heroArtAlt}
             />
           );
         })
       ) : (
         <div className="w-full h-full bg-brand-red/5 rounded-2xl border border-white/5 flex items-center justify-center">
           <span className="text-white/10 font-mono text-[10px] uppercase tracking-widest italic animate-pulse">
-            Pipeline Standby
+            {t.header.pipelineStandby}
           </span>
         </div>
       )}
@@ -97,7 +100,7 @@ export default function HeroPipeline() {
   );
 }
 
-const HeroCard = memo(({ index, currentStep, src }: { index: number; currentStep: number; src: string }) => {
+const HeroCard = memo(({ index, currentStep, src, alt }: { index: number; currentStep: number; src: string; alt: string }) => {
   const [isMounted, setIsMounted] = useState(false);
   const t = getCardTransform(index);
 
@@ -164,7 +167,7 @@ const HeroCard = memo(({ index, currentStep, src }: { index: number; currentStep
     >
       <FadeImage
         src={src}
-        alt="Hero Art"
+        alt={alt}
         className="w-full h-full object-cover"
         containerClass="w-full h-full"
         priority={true}

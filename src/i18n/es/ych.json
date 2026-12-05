@@ -1,0 +1,20 @@
+{
+  "loading": "Cargando bases YCH...",
+  "close": "Cerrar",
+  "hideInfo": "Haz clic para ocultar/mostrar la información",
+  "character": "personaje",
+  "characters": "personajes",
+  "base": "Base YCH",
+  "description": "Esta es una composición prediseñada. Elige abajo el nivel de acabado que prefieras.",
+  "baseFee": "PRECIO BASE +",
+  "char": "Pers.",
+  "chars": "Pers.",
+  "upgrade": "Mejora",
+  "recommended": "Recomendado",
+  "tiers": ["Boceto", "Color plano", "Acabado completo"],
+  "features": [
+    ["Línea limpia", "Pose base", "Sin color"],
+    ["Colores base planos", "Línea limpia", "Sombreado sencillo"],
+    ["Sombreado y brillos completos", "Materiales detallados", "Acabado prémium"]
+  ]
+}

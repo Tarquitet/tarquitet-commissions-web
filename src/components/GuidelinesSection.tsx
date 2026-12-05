@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react';
 import { getSheetGuidelines, type GuidelineItem } from '../data/sheets';
+import { getTranslations, type Locale } from '../i18n/translations';
 
-export default function GuidelinesSection() {
+export default function GuidelinesSection({ lang }: { lang: Locale }) {
+  const t = getTranslations(lang);
   // Inicializamos el estado ya con la estructura que nos envía sheets.ts
   const [data, setData] = useState<{ allowed: GuidelineItem[]; restricted: GuidelineItem[] }>({
     allowed: [],
@@ -14,13 +16,13 @@ export default function GuidelinesSection() {
     getSheetGuidelines()
       .then((result) => {
         if (result.allowed.length === 0 && result.restricted.length === 0) {
-          setError('No data found.');
+          setError(t.guidelines.noData);
         }
         setData(result);
         setLoading(false);
       })
       .catch(() => {
-        setError('Connection error with database.');
+        setError(t.guidelines.connectionError);
         setLoading(false);
       });
   }, []);
@@ -43,7 +45,7 @@ export default function GuidelinesSection() {
         {/* COLUMNA: I DRAW */}
         <div>
           <h5 className="text-white font-black text-2xl uppercase italic tracking-tighter mb-6 flex items-center gap-4">
-            I Draw
+            {t.guidelines.draw}
             <div className="flex-1 h-[1px] bg-white/10"></div>
           </h5>
           <ul className="space-y-4">
@@ -59,7 +61,7 @@ export default function GuidelinesSection() {
         {/* COLUMNA: I DON'T DRAW */}
         <div>
           <h5 className="text-white font-black text-2xl uppercase italic tracking-tighter mb-6 flex items-center gap-4">
-            I Don't Draw
+            {t.guidelines.dontDraw}
             <div className="flex-1 h-[1px] bg-brand-red/20"></div>
           </h5>
           <ul className="space-y-4">

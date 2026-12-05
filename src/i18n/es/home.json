@@ -1,0 +1,32 @@
+{
+  "seo": {
+    "title": "Tarquitet | Comisiones",
+    "description": "Tarquitet - Ilustrador, programador y diseñador profesional. Comisiones de arte digital y galería.",
+    "keywords": "Ingeniero multimedia, artista digital, diseño de personajes, programador, Tarquitet, Colombia, desarrollo web"
+  },
+  "hero": {
+    "signatureAlt": "Firma de Tarquitet",
+    "taglineAlt": "Ilustrador digital",
+    "description": "Doy vida a tus ideas con diseño de personajes e ilustración digital de alta calidad. Ya tengas un concepto claro o solo una chispa de imaginación, transformaré tu visión en una obra impactante.",
+    "request": "Solicitar comisión",
+    "gallery": "Galería",
+    "pricing": "Precios"
+  },
+  "sections": {
+    "portfolioTitle": "Obras destacadas",
+    "portfolioDescription": "Una muestra de mis ilustraciones digitales recientes. Mi trabajo se centra en el diseño de personajes, una anatomía sólida y la exploración de diferentes estilos. Explora la galería para descubrir si mi dirección artística encaja con tu visión.",
+    "aboutTitle": "Sobre el artista",
+    "aboutDescription": "Soy Tarquitet, artista digital apasionado y especializado en diseño de personajes e ilustración. Con varios años de experiencia y formación en ingeniería, aporto una combinación única de creatividad y habilidad técnica a cada comisión. Mi estilo está muy influenciado por el anime y los videojuegos, con poses dinámicas, personajes expresivos y paletas de colores vibrantes. Me enorgullece crear obras de alta calidad que capturan tu visión mediante un proceso profesional y colaborativo.",
+    "pricingTitle": "Tipos de comisión",
+    "pricingDescription": "Precios transparentes según el nivel de detalle y el formato. Elige la categoría que mejor se adapte a tu proyecto. Los diseños de personajes muy complejos, detalles adicionales, poses difíciles o fondos específicos pueden modificar el presupuesto final.",
+    "guidelinesTitle": "Alcance del trabajo",
+    "guidelinesDescription": "Para garantizar la máxima calidad, solo acepto solicitudes que se ajusten a mis habilidades y preferencias. Revisa estos límites antes de enviar tu idea para asegurarnos de estar de acuerdo. Si tienes una idea muy personalizada o una solicitud que no encaja en las categorías habituales, envíame una solicitud personalizada o escríbeme por Discord. Hablaremos de los detalles para preparar un presupuesto a medida.",
+    "tosTitle": "Términos del servicio",
+    "tosDescription": "Las reglas fundamentales sobre pagos, revisiones y plazos. Al solicitar una comisión, aceptas estas condiciones para garantizar un proceso claro y profesional para ambas partes."
+  },
+  "callToAction": {
+    "title": "¿Listo para dar vida a tu idea?",
+    "availability": "Los espacios son limitados. Reserva el tuyo.",
+    "request": "Enviar solicitud"
+  }
+}

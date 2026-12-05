@@ -1,0 +1,15 @@
+{
+  "pricing": {
+    "loading": "// Sincronizando precios",
+    "ychTitle": "Poses",
+    "ychTitleAccent": " prediseñadas",
+    "ychDescription": "¿No tienes una composición específica en mente? No hay problema. Explora estas bases prediseñadas (Your Character Here). Elige la pose que más te guste y la adaptaré perfectamente a tu personaje.",
+    "paymentWarning": "IMPORTANTE: SOLO estos métodos son válidos para pagar comisiones"
+  },
+  "pricingCarousel": {
+    "example": "Ejemplo",
+    "noPreview": "[Sin vista previa]",
+    "baseSpecifications": "Especificaciones base",
+    "seeStyle": "Ver estilo"
+  }
+}

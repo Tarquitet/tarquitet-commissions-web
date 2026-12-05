@@ -1,0 +1,32 @@
+{
+  "seo": {
+    "title": "Tarquitet | Commissions",
+    "description": "Tarquitet - Professional Illustrator, Programmer & Designer. Digital Art Commissions and Gallery.",
+    "keywords": "Multimedia Engineer, Digital Artist, Character Design, Programmer, Tarquitet, Colombia, Web Development"
+  },
+  "hero": {
+    "signatureAlt": "Tarquitet Signature",
+    "taglineAlt": "Digital Illustrator",
+    "description": "I bring your ideas to life through high-quality character design and digital illustration. Whether you have a clear concept or just a spark of imagination, I will transform your vision into striking artwork.",
+    "request": "Request Commission",
+    "gallery": "Gallery",
+    "pricing": "Pricing"
+  },
+  "sections": {
+    "portfolioTitle": "Selected Works",
+    "portfolioDescription": "A look into my recent digital illustrations. My work focuses heavily on character design, solid anatomy, and exploring different aesthetics. Browse through to see if my artistic direction fits the vision you have in mind.",
+    "aboutTitle": "About the Artist",
+    "aboutDescription": "I'm Tarquitet, a passionate digital artist specializing in character design and illustration. With a few years of experience & engineering background, I bring a unique blend of creativity and technical skill to every commission. My artistic style is heavily influenced by anime and video game aesthetics, focusing on dynamic poses, expressive characters, and vibrant color palettes. I take pride in delivering high-quality artwork that captures the essence of your vision while maintaining a professional and collaborative process.",
+    "pricingTitle": "Commission Tiers",
+    "pricingDescription": "Transparent pricing based on the level of detail and format. Choose the base tier that best fits your project. Please note that highly complex character designs, extra details, complex/difficult poses, or specific backgrounds may adjust the final quote.",
+    "guidelinesTitle": "Working Scope",
+    "guidelinesDescription": "To guarantee the highest quality in every piece, I only take on requests that align with my skills and comfort zone. Review these boundaries before submitting your character idea to ensure we are on the same page. If you have a highly customized idea or specific requests that don't fit the standard tiers, feel free to send a Custom Request (or just DM me on Discord). We will discuss the details for a tailored quote.",
+    "tosTitle": "Terms of Service",
+    "tosDescription": "The fundamental rules of how I handle payments, revisions, and deadlines. By requesting a commission, you automatically agree to these conditions, ensuring a clear and professional process for both of us."
+  },
+  "callToAction": {
+    "title": "Ready to bring your idea to life?",
+    "availability": "Slots are limited. Secure your spot now.",
+    "request": "Submit Request"
+  }
+}

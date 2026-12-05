@@ -1,5 +1,13 @@
 ---
 import HeroPipeline from '../components/HeroPipeline.tsx';
+import { getTranslations, type Locale } from '../i18n/translations';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
 ---
 
 <section id="about" class="relative min-h-screen flex items-center px-4 sm:px-6 lg:px-8 overflow-hidden reveal-on-scroll">
@@ -17,7 +25,7 @@ import HeroPipeline from '../components/HeroPipeline.tsx';
           <div class="signature-container inline-block">
             <img 
               src="/signature.png" 
-              alt="Tarquitet Signature" 
+              alt={t.hero.signatureAlt}
               class="h-36 md:h-48 lg:h-60 w-auto object-contain signature-glow transition-transform duration-500 group-hover:scale-[1.03]"
             />
           </div>
@@ -27,22 +35,22 @@ import HeroPipeline from '../components/HeroPipeline.tsx';
         <h2 class="relative -mt-4 lg:-mt-10 ml-0 lg:ml-60 opacity-0 animate-fade-in-up z-20">
           <img 
             src="/tagline.png" 
-            alt="Digital Illustrator" 
+            alt={t.hero.taglineAlt}
             class="h-10 md:h-12 w-auto object-contain opacity-80"
           />
-          <span class="sr-only tracking-[0.3em]">DIGITAL ILLUSTRATOR</span>
+          <span class="sr-only tracking-[0.3em]">{t.hero.taglineAlt}</span>
         </h2>
       </div>
 
       <p class="text-brand-light/70 text-lg leading-relaxed max-w-lg">
-        I bring your ideas to life through high-quality character design and digital illustration. Whether you have a clear concept or just a spark of imagination, I will transform your vision into striking artwork.
+        {t.hero.description}
       </p>
 
       <div class="flex flex-wrap gap-4 mt-8 justify-center lg:justify-start items-center">
         {/* EL BOTÓN GIGANTE PRINCIPAL */}
         <a href="https://forms.gle/QLrFdUaHsva3t8Dg8" target="_blank" class="relative group px-10 py-4 bg-brand-red text-white font-black text-sm tracking-[0.2em] uppercase transition-all hover:scale-105 hover:shadow-[0_0_30px_rgba(220,38,38,0.6)]">
           <span class="relative z-10 flex items-center gap-2">
-            Request Commission
+            {t.hero.request}
           </span>
           {/* Efecto de borde glitch on hover */}
           <div class="absolute inset-0 border border-white/50 scale-105 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-300"></div>
@@ -50,10 +58,10 @@ import HeroPipeline from '../components/HeroPipeline.tsx';
 
         {/* Botones secundarios más sutiles */}
         <a href="#portfolio" class="px-6 py-4 bg-transparent border-b-2 border-brand-gray/50 text-brand-light/60 font-bold text-xs tracking-widest uppercase hover:border-brand-red hover:text-white transition-all reveal-on-scroll">
-          Gallery
+          {t.hero.gallery}
         </a>
         <a href="#pricing" class="px-6 py-4 bg-transparent border-b-2 border-brand-gray/50 text-brand-light/60 font-bold text-xs tracking-widest uppercase hover:border-brand-red hover:text-white transition-all reveal-on-scroll">
-          Pricing
+          {t.hero.pricing}
         </a>
       </div>
     </div>
@@ -66,7 +74,7 @@ import HeroPipeline from '../components/HeroPipeline.tsx';
       {/* Aquí inyectamos el nuevo componente React */}
       <div class="relative z-10 w-full max-w-md lg:max-w-lg">
          <div class="hidden md:block">
-            <HeroPipeline client:load/>
+            <HeroPipeline lang={lang} client:load/>
           </div>
       </div>
     </div>

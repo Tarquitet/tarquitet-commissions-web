@@ -5,7 +5,6 @@ export interface PaymentMethod {
   icon: string;
   url: string;
   isLocal: boolean;
-  message?: string;
   isWarning?: boolean;
   // --- DATOS DE COMISIÓN UNIFICADOS ---
   percentage: number;
@@ -29,8 +28,6 @@ export const paymentMethods: PaymentMethod[] = [
     percentage: 0.065, // Fee que Artistree cobra al cliente
     fixed: 0,
     isWarning: true,
-    message:
-      'Notice: By choosing Artistree, you will be redirected to their platform... an estimated 5-10% fee will be added.',
   },
   {
     name: 'Nequi',
@@ -39,7 +36,6 @@ export const paymentMethods: PaymentMethod[] = [
     isLocal: true,
     percentage: 0, // Sin comisión automática
     fixed: 0,
-    message: 'To make your payment through Nequi, please contact me directly...',
   },
   {
     name: 'Global66',
@@ -48,6 +44,5 @@ export const paymentMethods: PaymentMethod[] = [
     isLocal: false,
     percentage: 0,
     fixed: 0,
-    message: 'I accept international transfers via Global66. Contact me by DM...',
   },
 ];

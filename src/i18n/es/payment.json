@@ -1,0 +1,11 @@
+{
+  "logoAlt": "Logotipo de",
+  "via": "Pago mediante",
+  "genericMessage": "Para pagar mediante {method}, contáctame directamente por mis redes sociales o correo electrónico. Te proporcionaré los datos exactos de forma segura.",
+  "messages": {
+    "Artistree": "Aviso: Al elegir Artistree, accederás a su plataforma... se añadirá una comisión estimada del 5-10%.",
+    "Nequi": "Para pagar mediante Nequi, contáctame directamente...",
+    "Global66": "Acepto transferencias internacionales por Global66. Contáctame por mensaje directo..."
+  },
+  "understood": "Entendido"
+}

@@ -2,8 +2,19 @@
 import React, { useRef, useState } from 'react';
 import { getImagePath } from '../utils/formatters';
 import FadeImage from './FadeImage';
+import { getTranslations, type Locale } from '../i18n/translations';
+import type { PricingTier } from '../data/sheets';
 
-export default function PricingCarousel({ tiers, tierExamples }: any) {
+export default function PricingCarousel({
+  tiers,
+  tierExamples,
+  lang,
+}: {
+  tiers: [string, PricingTier[]][];
+  tierExamples: Record<string, string>;
+  lang: Locale;
+}) {
+  const t = getTranslations(lang);
   const scrollRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -35,13 +46,13 @@ export default function PricingCarousel({ tiers, tierExamples }: any) {
       <div
         ref={scrollRef}
         onScroll={handleScroll}
-        className="flex overflow-x-auto gap-6 pb-6 snap-x snap-mandatory custom-scrollbar md:px-4"
+        className="flex overflow-x-auto gap-6 pb-6 snap-x snap-mandatory no-scrollbar md:px-4"
       >
-        {tiers.map(([tierName, tierItems]: any, index: number) => {
+        {tiers.map(([tierName, tierItems], index: number) => {
           const rawFeatures = tierItems[0]?.features || '';
           const features = rawFeatures
             .split('\n')
-            .map((f: string) => f.replace(/^-/, '').trim())
+            .map((f) => f.replace(/^-/, '').trim())
             .filter(Boolean);
 
           return (
@@ -54,13 +65,13 @@ export default function PricingCarousel({ tiers, tierExamples }: any) {
                 {tierExamples[tierName] ? (
                   <FadeImage
                     src={getImagePath(tierExamples[tierName])}
-                    alt={`Example ${tierName}`}
+                    alt={`${t.pricingCarousel.example} ${tierName}`}
                     className="w-full h-full object-cover opacity-50 group-hover:opacity-100 group-hover:scale-110 transition-all duration-1000 ease-in-out"
                     containerClass="w-full h-full"
                   />
                 ) : (
                   <div className="absolute inset-0 flex items-center justify-center text-brand-light/10 font-mono text-[10px] uppercase">
-                    [No preview]
+                    {t.pricingCarousel.noPreview}
                   </div>
                 )}
                 <div className="absolute inset-0 bg-linear-to-t from-[#080000] via-transparent to-transparent z-10"></div>
@@ -72,7 +83,7 @@ export default function PricingCarousel({ tiers, tierExamples }: any) {
               {/* CONTENIDO DE PRECIOS CON TU DISEÑO RESTAURADO */}
               <div className="p-6 flex flex-col flex-grow">
                 <div className="space-y-4 mb-8 flex-grow">
-                  {tierItems.map((item: any, i: number) => {
+                  {tierItems.map((item, i: number) => {
                     // RETORNAMOS LOS VALORES DE LA TABLA DIRECTAMENTE
                     const originalPrice = item.original_price || '';
                     const discountPrice = item.discount_price || '';
@@ -113,7 +124,7 @@ export default function PricingCarousel({ tiers, tierExamples }: any) {
                 {/* ESPECIFICACIONES BASE */}
                 <div className="bg-brand-red/5 p-5 rounded-xl border border-brand-red/10 backdrop-blur-sm">
                   <p className="text-brand-red font-black text-[10px] uppercase tracking-[0.3em] mb-4">
-                    Base Specifications
+                    {t.pricingCarousel.baseSpecifications}
                   </p>
                   <ul className="grid grid-cols-1 gap-3">
                     {features.map((feature: string, i: number) => (
@@ -135,7 +146,7 @@ export default function PricingCarousel({ tiers, tierExamples }: any) {
 
       {tiers.length > 1 && (
         <div className="flex justify-center items-center gap-2 mt-4 mb-4">
-          {tiers.map((_: any, i: number) => (
+          {tiers.map((_, i: number) => (
             <button
               key={i}
               onClick={() => scrollTo(i)}
@@ -144,7 +155,7 @@ export default function PricingCarousel({ tiers, tierExamples }: any) {
                   ? 'w-10 h-1.5 bg-brand-red shadow-[0_0_15px_rgba(220,38,38,0.6)]'
                   : 'w-2 h-1.5 bg-white/10 hover:bg-white/30'
               }`}
-              aria-label={`Ver estilo ${i + 1}`}
+              aria-label={`${t.pricingCarousel.seeStyle} ${i + 1}`}
             />
           ))}
         </div>

@@ -3,6 +3,7 @@ import { getSheetYCH, getSheetPrices, type YCHPiece, type PricingTier } from '..
 import SecurityWatermark from './SecurityWatermark';
 import { formatHumanTitle, preventActions, getImagePath } from '../utils/formatters';
 import FadeImage from './FadeImage';
+import { getTranslations, type Locale } from '../i18n/translations';
 
 // 1. Limpiador de precios
 const parseSafePrice = (priceStr: string | undefined) => {
@@ -47,7 +48,8 @@ const getDynamicUpgradeCosts = (bodyType: string, prices: PricingTier[]) => {
   };
 };
 
-export default function YCHSlider() {
+export default function YCHSlider({ lang }: { lang: Locale }) {
+  const t = getTranslations(lang);
   const [items, setItems] = useState<YCHPiece[]>([]);
   const [globalPrices, setGlobalPrices] = useState<PricingTier[]>([]);
   const [loading, setLoading] = useState(true);
@@ -101,7 +103,7 @@ export default function YCHSlider() {
   if (loading)
     return (
       <section className="py-20 flex justify-center animate-pulse text-brand-red/60 font-bold text-sm uppercase tracking-widest">
-        Loading YCH Bases...
+        {t.ych.loading}
       </section>
     );
 
@@ -113,7 +115,7 @@ export default function YCHSlider() {
         className="flex overflow-x-auto gap-6 pb-6 snap-x snap-mandatory no-scrollbar"
       >
         {items.map((ych) => (
-          <YCHCard key={ych.filename} ych={ych} onClick={() => setSelectedYCH(ych)} />
+          <YCHCard key={ych.filename} ych={ych} onClick={() => setSelectedYCH(ych)} lang={lang} />
         ))}
       </div>
 
@@ -143,7 +145,7 @@ export default function YCHSlider() {
               className="flex items-center gap-2 bg-brand-red text-white px-6 py-2 rounded-full font-black text-sm uppercase tracking-widest hover:scale-105 transition-transform"
               onClick={() => setSelectedYCH(null)}
             >
-              CLOSE
+              {t.ych.close}
             </button>
           </div>
 
@@ -154,7 +156,7 @@ export default function YCHSlider() {
             <div
               className="relative w-full max-h-[50vh] md:max-h-[60vh] flex items-center justify-center mb-6 cursor-pointer"
               onClick={() => setShowInfo(!showInfo)}
-              title="Click to hide/show info"
+              title={t.ych.hideInfo}
             >
               <FadeImage
                 src={getImagePath(selectedYCH.filename)}
@@ -190,7 +192,8 @@ export default function YCHSlider() {
                         <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
                         <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
                       </svg>
-                      {selectedYCH.num_chars || '1'} Character{selectedYCH.num_chars !== '1' && 's'}
+                      {selectedYCH.num_chars || '1'}{' '}
+                      {selectedYCH.num_chars !== '1' ? t.ych.characters : t.ych.character}
                     </span>
                     <span className="px-3 py-1 bg-white/5 border border-white/10 text-brand-light rounded-lg text-xs font-bold uppercase tracking-widest">
                       {formatHumanTitle(selectedYCH.body_type)}
@@ -198,9 +201,9 @@ export default function YCHSlider() {
                   </div>
                 </div>
                 <div className="text-left md:text-right">
-                  <p className="text-brand-light/80 font-bold uppercase tracking-widest text-xs">YCH Base</p>
+                  <p className="text-brand-light/80 font-bold uppercase tracking-widest text-xs">{t.ych.base}</p>
                   <p className="text-brand-light/80 text-sm max-w-[250px] leading-tight mt-1">
-                    This is a pre-defined composition. Choose your preferred render level below.
+                    {t.ych.description}
                   </p>
                 </div>
               </div>
@@ -214,22 +217,25 @@ export default function YCHSlider() {
                     <>
                       {/* FIX AQUÍ: Pasamos el costo del sketchUpgrade a la tarjeta */}
                       <PricingTierCard
-                        name="Sketch"
+                        name={t.ych.tiers[0]}
                         basePrice={basePrice}
                         upgradeCost={costs.sketchUpgrade}
-                        features={['Clean Lineart', 'Base Pose', 'No Colors']}
+                        features={t.ych.features[0]}
+                        lang={lang}
                       />
                       <PricingTierCard
-                        name="Flatcolor"
+                        name={t.ych.tiers[1]}
                         basePrice={basePrice}
                         upgradeCost={costs.flatUpgrade}
-                        features={['Flat Base Colors', 'Clean Lineart', 'Simple Shading']}
+                        features={t.ych.features[1]}
+                        lang={lang}
                       />
                       <PricingTierCard
-                        name="Full Render"
+                        name={t.ych.tiers[2]}
                         basePrice={basePrice}
                         upgradeCost={costs.fullUpgrade}
-                        features={['Full Shading & Highlights', 'Detailed Materials', 'Premium Finish']}
+                        features={t.ych.features[2]}
+                        lang={lang}
                         isPremium
                       />
                     </>
@@ -244,7 +250,8 @@ export default function YCHSlider() {
   );
 }
 
-const YCHCard = memo(({ ych, onClick }: { ych: YCHPiece; onClick: () => void }) => {
+const YCHCard = memo(({ ych, onClick, lang }: { ych: YCHPiece; onClick: () => void; lang: Locale }) => {
+  const t = getTranslations(lang);
   return (
     <div
       onClick={onClick}
@@ -261,7 +268,7 @@ const YCHCard = memo(({ ych, onClick }: { ych: YCHPiece; onClick: () => void }) 
 
         {/* FIX AQUÍ: Cambiamos STARTING AT por BASE FEE + */}
         <div className="absolute top-4 right-4 z-30 bg-brand-red text-black font-black px-3 py-1 text-xs uppercase italic rounded-lg shadow-lg flex flex-col items-end">
-          <span className="text-[8px] opacity-60 leading-none">BASE FEE +</span>${parseSafePrice(ych.price)} USD
+          <span className="text-[8px] opacity-60 leading-none">{t.ych.baseFee}</span>${parseSafePrice(ych.price)} USD
         </div>
       </div>
 
@@ -275,7 +282,7 @@ const YCHCard = memo(({ ych, onClick }: { ych: YCHPiece; onClick: () => void }) 
             {formatHumanTitle(ych.body_type)}
           </div>
           <div className="text-[10px] font-bold uppercase tracking-widest text-brand-light/70 flex items-center gap-1">
-            • {ych.num_chars || '1'} Char{ych.num_chars !== '1' && 's'}
+            • {ych.num_chars || '1'} {ych.num_chars !== '1' ? t.ych.chars : t.ych.char}
           </div>
         </div>
       </div>
@@ -289,13 +296,16 @@ const PricingTierCard = ({
   upgradeCost,
   features,
   isPremium = false,
+  lang,
 }: {
   name: string;
   basePrice: number;
   upgradeCost: number;
   features: string[];
   isPremium?: boolean;
+  lang: Locale;
 }) => {
+  const t = getTranslations(lang);
   // AQUI OCURRE LA SUMA LITERAL: YCH + VALOR DE LA TABLA
   const totalPrice = basePrice + upgradeCost;
 
@@ -317,7 +327,7 @@ const PricingTierCard = ({
 
         {basePrice > 0 && upgradeCost > 0 && (
           <p className="text-[10px] text-brand-red/80 font-bold uppercase tracking-widest mt-2">
-            (Base ${basePrice} + ${upgradeCost} Upgrade)
+            ({t.ych.base} ${basePrice} + ${upgradeCost} {t.ych.upgrade})
           </p>
         )}
       </div>
@@ -332,7 +342,7 @@ const PricingTierCard = ({
 
       {isPremium && (
         <span className="mt-4 text-[9px] uppercase tracking-widest text-brand-red/80 text-center block font-bold">
-          Recommended
+          {t.ych.recommended}
         </span>
       )}
     </div>

@@ -13,6 +13,16 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Keep horizontal carousels scrollable without showing browser scrollbars. */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* CLASES PARA ANIMACIÓN AL HACER SCROLL (Scroll Reveal) */
 .reveal-on-scroll {
   opacity: 0;

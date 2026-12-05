@@ -1,0 +1,22 @@
+{
+  "heading": "Detrás de la pantalla",
+  "avatarAlt": "Avatar Wolfox de Tarquitet",
+  "tabs": ["El Wolfox", "Mi proceso", "Ingeniería multimedia"],
+  "titles": ["Una estética híbrida", "Versatilidad y raíces dibujadas a mano", "Diseño y código"],
+  "paragraphs": [
+    [
+      "¡Hola! Soy Tarquitet, y el personaje que me representa es mi avatar personal: un Wolfox.",
+      "Mi estilo artístico es una combinación muy particular. La estructura, el trazo y las expresiones faciales se inspiran en gran medida en la estética del anime, mientras que el uso de luces, sombras y brillos lleva el resultado hacia un acabado semirrealista.",
+      "Mis temas suelen ser personajes antropomórficos, con un elemento estilizado o de caricatura, pero mi objetivo es que nunca se vean planos. Busco darles volumen 3D y un acabado verosímil para que tengan una presencia tangible, vibrante y sólida."
+    ],
+    [
+      "Mi proceso de trabajo es muy adaptable. Según la pieza, puedo usar colores planos y definidos, cel shading marcado o un sombreado suave semirrealista para crear volumen. Como mi estilo de renderizado cambia según las necesidades del personaje, algunas personas incluso se han preguntado si mi trabajo está generado por IA.",
+      "La verdad es que simplemente me encanta experimentar. Cada ilustración está dibujada a mano desde un lienzo en blanco. Para dar solidez a mis proporciones inspiradas en el anime, estudio y utilizo referencias de la vida real para las poses dinámicas y la iluminación compleja.",
+      "Creo en la transparencia total: a veces uso herramientas de IA únicamente para explorar poses dinámicas o generar referencias de iluminación que pueda estudiar, pero la obra final está dibujada a mano. Desde el boceto inicial hasta la última pincelada, no uso generación de IA ni calco sobre el lienzo. Todo se basa en dibujo digital, estudio de anatomía y en encontrar el acabado perfecto para cada pieza."
+    ],
+    [
+      "Además del lienzo digital, mi formación profesional es en Ingeniería Multimedia. En esencia, equilibro ambos mundos: soy diseñador y programador.",
+      "Aunque no escribí cada línea de este sitio desde cero, ensamblé, diseñé y personalicé todo este ecosistema de portafolio. Me apasiona el punto donde se unen la creatividad visual y el código lógico."
+    ]
+  ]
+}

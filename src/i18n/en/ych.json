@@ -1,0 +1,20 @@
+{
+  "loading": "Loading YCH Bases...",
+  "close": "Close",
+  "hideInfo": "Click to hide/show info",
+  "character": "Character",
+  "characters": "Characters",
+  "base": "YCH Base",
+  "description": "This is a pre-defined composition. Choose your preferred render level below.",
+  "baseFee": "BASE FEE +",
+  "char": "Char",
+  "chars": "Chars",
+  "upgrade": "Upgrade",
+  "recommended": "Recommended",
+  "tiers": ["Sketch", "Flatcolor", "Full Render"],
+  "features": [
+    ["Clean Lineart", "Base Pose", "No Colors"],
+    ["Flat Base Colors", "Clean Lineart", "Simple Shading"],
+    ["Full Shading & Highlights", "Detailed Materials", "Premium Finish"]
+  ]
+}

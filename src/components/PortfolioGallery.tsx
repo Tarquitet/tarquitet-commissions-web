@@ -3,8 +3,10 @@ import { getSheetArtworks, type ArtPiece } from '../data/sheets';
 import SecurityWatermark from './SecurityWatermark';
 import { formatHumanTitle, getImagePath } from '../utils/formatters';
 import FadeImage from './FadeImage';
+import { getTranslations, type Locale } from '../i18n/translations';
 
-export default function PortfolioGallery() {
+export default function PortfolioGallery({ lang }: { lang: Locale }) {
+  const t = getTranslations(lang);
   const [artworks, setArtworks] = useState<ArtPiece[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeFilter, setActiveFilter] = useState<string>('All');
@@ -59,7 +61,7 @@ export default function PortfolioGallery() {
   if (loading)
     return (
       <div className="h-64 flex items-center justify-center font-mono text-brand-red/40 animate-pulse uppercase tracking-widest">
-        Loading gallery...
+        {t.gallery.loading}
       </div>
     );
 
@@ -67,18 +69,18 @@ export default function PortfolioGallery() {
     <div className="relative" id="portfolio">
       <div className="animate-in fade-in duration-700">
         {/* BARRA DE FILTROS */}
-        <div className="flex overflow-x-auto pb-4 mb-6 gap-3 snap-x no-scrollbar px-4 md:px-8 border-b border-brand-red/20">
+        <div className="flex flex-wrap pb-4 mb-6 gap-3 px-4 md:px-8 border-b border-brand-red/20">
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setActiveFilter(cat)}
-              className={`snap-start whitespace-nowrap shrink-0 px-6 py-3 rounded-xl font-black text-sm md:text-base uppercase tracking-widest transition-all duration-300 ${
+              className={`whitespace-nowrap shrink-0 px-6 py-3 rounded-xl font-black text-sm md:text-base uppercase tracking-widest transition-all duration-300 ${
                 activeFilter === cat
                   ? 'bg-brand-red text-black shadow-[0_0_20px_rgba(220,38,38,0.4)] scale-105'
                   : 'bg-black/50 border border-brand-red/20 text-brand-light/60 hover:bg-white/5 hover:text-white'
               }`}
             >
-              {formatHumanTitle(cat)}
+              {cat === 'All' ? t.gallery.all : formatHumanTitle(cat)}
             </button>
           ))}
         </div>
@@ -86,9 +88,9 @@ export default function PortfolioGallery() {
         {/* GALERÍA DE IMÁGENES */}
         <div className="relative group/slider">
           <button
-            aria-label="Scroll left"
+            aria-label={t.gallery.scrollLeft}
             onClick={() => scrollSlider('left')}
-            className="absolute left-4 top-[40%] -translate-y-1/2 z-40 bg-black/80 border border-brand-red/50 text-brand-red w-12 h-12 rounded-full items-center justify-center opacity-0 group-hover/slider:opacity-100 transition-all hidden md:flex hover:bg-brand-red hover:text-black scale-110"
+            className="absolute left-2 md:left-4 top-[40%] -translate-y-1/2 z-40 bg-black/80 border border-brand-red/50 text-brand-red w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center opacity-80 hover:opacity-100 transition-all hover:bg-brand-red hover:text-black"
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
               <path d="M15 18l-6-6 6-6" />
@@ -105,9 +107,9 @@ export default function PortfolioGallery() {
           </div>
 
           <button
-            aria-label="Scroll right"
+            aria-label={t.gallery.scrollRight}
             onClick={() => scrollSlider('right')}
-            className="absolute right-4 top-[40%] -translate-y-1/2 z-40 bg-black/80 border border-brand-red/50 text-brand-red w-12 h-12 rounded-full items-center justify-center opacity-0 group-hover/slider:opacity-100 transition-all hidden md:flex hover:bg-brand-red hover:text-black scale-110"
+            className="absolute right-2 md:right-4 top-[40%] -translate-y-1/2 z-40 bg-black/80 border border-brand-red/50 text-brand-red w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center opacity-80 hover:opacity-100 transition-all hover:bg-brand-red hover:text-black"
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
               <path d="M9 18l6-6-6-6" />
@@ -128,7 +130,7 @@ export default function PortfolioGallery() {
               className="flex items-center gap-2 bg-brand-red text-white px-6 py-2 rounded-full font-black text-sm uppercase tracking-widest hover:scale-105 transition-transform shadow-[0_0_15px_rgba(220,38,38,0.3)]"
               onClick={() => setSelectedArt(null)}
             >
-              CLOSE
+              {t.gallery.close}
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
                 <path d="M18 6 6 18M6 6l12 12" />
               </svg>
@@ -159,7 +161,7 @@ export default function PortfolioGallery() {
                   {formatHumanTitle(selectedArt.title)}
                 </h2>
                 <p className="text-brand-light/80 font-bold tracking-widest uppercase text-sm mt-1">
-                  Completed in {selectedArt.date}
+                  {t.gallery.completed} {selectedArt.date}
                 </p>
               </div>
 

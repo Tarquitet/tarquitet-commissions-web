@@ -1,0 +1,11 @@
+{
+  "logoAlt": "Logo of",
+  "via": "Payment via",
+  "genericMessage": "To make your payment through {method}, please contact me directly through my social networks or email. I will provide you with the exact details securely.",
+  "messages": {
+    "Artistree": "Notice: By choosing Artistree, you will be redirected to their platform... an estimated 5-10% fee will be added.",
+    "Nequi": "To make your payment through Nequi, please contact me directly...",
+    "Global66": "I accept international transfers via Global66. Contact me by DM..."
+  },
+  "understood": "Understood"
+}

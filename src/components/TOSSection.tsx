@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react';
 import { getSheetTOS, type TOSItem } from '../data/sheets';
+import { getTranslations, type Locale } from '../i18n/translations';
 
-export default function TOSSection() {
+export default function TOSSection({ lang }: { lang: Locale }) {
+  const t = getTranslations(lang);
   const [termsData, setTermsData] = useState<{
     startBlock: TOSItem | null;
     finalBlock: TOSItem | null;
@@ -45,7 +47,7 @@ export default function TOSSection() {
     return (
       <div className="flex justify-center items-center py-40 border border-brand-red/10 bg-[#050000] rounded-2xl">
         <p className="text-brand-red/60 font-mono text-xs uppercase tracking-[0.5em] animate-pulse">
-          // Accessing Legal Protocols...
+          {t.tos.loading}
         </p>
       </div>
     );
@@ -119,12 +121,12 @@ export default function TOSSection() {
         <div className="mt-32 relative">
           <div className="absolute inset-0 flex items-center justify-center -top-10 overflow-hidden pointer-events-none">
             <span className="text-brand-red font-black text-7xl md:text-9xl uppercase italic tracking-tighter opacity-5 select-none whitespace-nowrap">
-              Terms of Service
+              {t.sections.tosTitle}
             </span>
           </div>
           <div className="relative z-10 flex flex-col items-center border-t-4 border-brand-red pt-12 pb-0">
             <div className="bg-brand-red text-black px-8 py-3 font-black text-sm tracking-[0.4em] uppercase shadow-[0_0_30px_rgba(220,38,38,0.3)]">
-              LATEST UPDATE: {finalBlock.update_date || 'SIN FECHA'}
+              {t.tos.update}: {finalBlock.update_date || t.tos.noDate}
             </div>
             <div
               className="text-brand-red/40 text-[10px] font-bold tracking-[0.5em] uppercase italic mt-6"

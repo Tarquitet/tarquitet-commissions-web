@@ -1,0 +1,7 @@
+{
+  "loading": "Cargando condiciones...",
+  "noData": "No se encontraron datos.",
+  "connectionError": "Error de conexión con la base de datos.",
+  "draw": "Sí dibujo",
+  "dontDraw": "No dibujo"
+}

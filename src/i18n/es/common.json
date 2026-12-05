@@ -1,0 +1,31 @@
+{
+  "language": "Idioma",
+  "languageName": "Español",
+  "nav": {
+    "work": "Trabajo",
+    "gallery": "Galería",
+    "customPoses": "Poses personalizadas",
+    "info": "Información",
+    "pricing": "Precios",
+    "rules": "Condiciones",
+    "tos": "Términos",
+    "status": "Estado",
+    "queue": "Lista de espera",
+    "contact": "Contacto",
+    "contactInfo": "Datos de contacto",
+    "requestForm": "Formulario de solicitud"
+  },
+  "header": {
+    "openMenu": "Abrir menú móvil",
+    "pipelineStandby": "Secuencia en espera",
+    "heroArtAlt": "Ilustración destacada"
+  },
+  "footer": {
+    "networks": "Redes",
+    "email": "Correo",
+    "portfolio": "Portafolio profesional",
+    "copied": "¡Copiado!",
+    "copiedInline": "¡COPIADO!",
+    "signatureAlt": "Firma de Tarquitet"
+  }
+}

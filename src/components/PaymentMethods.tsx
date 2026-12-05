@@ -1,22 +1,26 @@
 import { useState } from 'react';
 import { paymentMethods } from '../data/payments';
+import type { PaymentMethod } from '../data/payments';
 import GlobalModal from './GlobalModal';
+import { getTranslations, type Locale } from '../i18n/translations';
 
-export default function PaymentMethods() {
+export default function PaymentMethods({ lang }: { lang: Locale }) {
+  const t = getTranslations(lang);
   const [modalData, setModalData] = useState({
     isOpen: false,
     title: '',
     message: '',
   });
 
-  const handleOpenModal = (method: any) => {
+  const handleOpenModal = (method: PaymentMethod) => {
+    const localizedMessage = t.payment.messages[method.name as keyof typeof t.payment.messages];
     const finalMessage =
-      method.message ||
-      `To make your payment through ${method.name}, please contact me directly through my social networks or email. I will provide you with the exact details securely.`;
+      localizedMessage ||
+      t.payment.genericMessage.replace('{method}', method.name);
 
     setModalData({
       isOpen: true,
-      title: `Payment via ${method.name}`,
+      title: `${t.payment.via} ${method.name}`,
       message: finalMessage,
     });
   };
@@ -33,7 +37,7 @@ export default function PaymentMethods() {
               <div className="w-16 h-16 bg-white border border-brand-red/30 rounded-xl flex items-center justify-center p-3 group-hover:bg-white/20 group-hover:border-brand-red group-hover:shadow-[0_0_15px_rgba(220,38,38,0.4)] transition-all duration-500">
                 <img
                   src={method.icon}
-                  alt={`Logo of ${method.name}`}
+                  alt={`${t.payment.logoAlt} ${method.name}`}
                   className="w-full h-full object-contain opacity-90 group-hover:opacity-100 transition-opacity duration-300"
                 />
               </div>
@@ -72,6 +76,7 @@ export default function PaymentMethods() {
         isOpen={modalData.isOpen}
         onClose={() => setModalData({ ...modalData, isOpen: false })}
         title={modalData.title}
+        confirmLabel={t.payment.understood}
       >
         <p className="text-lg text-brand-light leading-relaxed">{modalData.message}</p>
       </GlobalModal>

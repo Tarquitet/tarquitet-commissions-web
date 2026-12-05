@@ -1,35 +1,25 @@
 ---
 // src/components/Menu.astro
 
-const TRELLO_QUEUE_URL = 'https://trello.com/b/FWKiXk3t/tarquitet-commission-queue';
+import { getTranslations, type Locale } from '../i18n/translations';
 
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+const home = `/${lang}/`;
 const navData = [
+  { label: t.nav.work, links: [{ name: t.nav.gallery, href: `${home}#portfolio` }, { name: t.nav.customPoses, href: `${home}#ych` }] },
+  { label: t.nav.info, links: [{ name: t.nav.pricing, href: `${home}#pricing` }, { name: t.nav.rules, href: `${home}#rules` }, { name: t.nav.tos, href: `${home}#tos` }] },
+  { label: t.nav.status, links: [{ name: t.nav.queue, href: 'https://trello.com/b/FWKiXk3t/tarquitet-commission-queue' }] },
+  { label: t.nav.contact, links: [{ name: t.nav.contactInfo, href: `${home}#contact` }, { name: t.nav.requestForm, href: `${home}#form` }] },
   {
-    label: "Work",
+    label: t.language,
     links: [
-      { name: "Gallery", href: "/#portfolio" },
-      { name: "Custom Poses", href: "/#ych" },
-    ],
-  },
-  {
-    label: "Info",
-    links: [
-      { name: "Pricing", href: "/#pricing" },
-      { name: "Rules", href: "/#rules" },
-      { name: "T.O.S", href: "/#tos" },
-    ],
-  },
-  {
-    label: "Status",
-    links: [
-      { name: "Queue List", href: TRELLO_QUEUE_URL },
-    ],
-  },
-  {
-    label: "Contact",
-    links: [
-      { name: "Contact Info", href: "/#contact" },
-      { name: "Request Form", href: "/#form" },
+      { name: 'English', href: '/en/', active: lang === 'en' },
+      { name: 'Español', href: '/es/', active: lang === 'es' },
     ],
   },
 ];
@@ -52,6 +42,8 @@ const navData = [
           <a 
             href={link.href}
             target={link.href.startsWith('http') ? "_blank" : "_self"}
+            rel={link.href.startsWith('http') ? "noopener noreferrer" : undefined}
+            aria-current={'active' in link && link.active ? 'page' : undefined}
             class="block px-6 py-4 text-xs font-black text-brand-light/60 uppercase tracking-tighter hover:bg-brand-red hover:text-white transition-all border-b border-white/5 last:border-0"
           >
             {link.name}
@@ -66,6 +58,8 @@ const navData = [
           <a 
             href={link.href}
             target={link.href.startsWith('http') ? "_blank" : "_self"}
+            rel={link.href.startsWith('http') ? "noopener noreferrer" : undefined}
+            aria-current={'active' in link && link.active ? 'page' : undefined}
             class="text-xs font-black text-brand-light/80 hover:text-brand-red uppercase tracking-widest transition-all"
           >
             {link.name}
