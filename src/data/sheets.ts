@@ -9,6 +9,7 @@ export interface ArtPiece {
   body_type: string;
   date: string;
 }
+
 export interface PricingTier {
   tier: string;
   original_price: string;
@@ -16,6 +17,7 @@ export interface PricingTier {
   description: string;
   features: string;
 }
+
 export interface TOSItem {
   type: string;
   order: string;
@@ -23,6 +25,7 @@ export interface TOSItem {
   content: string;
   update_date: string;
 }
+
 export interface YCHPiece {
   title: string;
   filename: string;
@@ -32,100 +35,101 @@ export interface YCHPiece {
   num_chars?: string;
   difficult_level?: string;
 }
+
 export interface GuidelineItem {
   type: 'DO' | 'DONT';
   content: string;
 }
 
 export const GOOGLE_FORM_URL = 'https://forms.gle/QLrFdUaHsva3t8Dg8';
-const APPS_SCRIPT_API_URL =
-  'https://script.google.com/macros/s/AKfycbxAAoOqRdksC0KDrjT7u6plGV3iz75cz5E6Ht_C4efVO8o-iY3sGttFwHye8BC65RNH/exec';
 
-const CACHE_DURATION_MS = 5 * 60 * 1000;
-const fetchCache = new Map<string, Promise<any>>();
+// URL Base usando jsDelivr (Evita el error 503 de GitHub Raw)
+const BASE_URL = 'https://cdn.jsdelivr.net/gh/Tarquitet/JSON-ServersData@main/Commissions-web';
 
-async function fetchSheetData(sheetName: string): Promise<any[]> {
+// Caché en memoria por tipo de archivo
+const cache: Record<string, any> = {};
+const CACHE_DURATION_MS = 15 * 60 * 1000; // 15 minutos
+const cacheTimestamps: Record<string, number> = {};
+
+// ✅ AHORA (Lee la URL directamente, igual que el Layout y el content.ts)
+const getCurrentLang = (): 'es' | 'en' => {
   if (typeof window !== 'undefined') {
-    const cachedItem = sessionStorage.getItem(`btc_data_${sheetName}`);
-    if (cachedItem) {
-      try {
-        const { timestamp, data } = JSON.parse(cachedItem);
-        if (Date.now() - timestamp < CACHE_DURATION_MS) {
-          return data;
-        }
-      } catch (e) {
-        sessionStorage.removeItem(`btc_data_${sheetName}`);
-      }
-    }
+    return window.location.pathname.startsWith('/en') ? 'en' : 'es';
+  }
+  return 'es';
+};
+
+// ✅ FUNCIÓN ACTUALIZADA: Ahora acepta el parámetro 'isLocalized'
+async function fetchJSONFile(filename: string, isLocalized: boolean = false): Promise<any> {
+  const now = Date.now();
+  const lang = getCurrentLang();
+
+  // La clave del caché DEBE incluir el idioma si el archivo es localizado
+  const cacheKey = isLocalized ? `${filename}_${lang}` : filename;
+
+  if (cache[cacheKey] && now - cacheTimestamps[cacheKey] < CACHE_DURATION_MS) {
+    return cache[cacheKey];
   }
 
-  if (!fetchCache.has(sheetName)) {
-    const url = `${APPS_SCRIPT_API_URL}?sheet=${sheetName}`;
-    const promise = fetch(url, { cache: 'no-store' })
-      .then((res) => {
-        if (!res.ok) throw new Error(`Error API: ${sheetName}`);
-        return res.json();
-      })
-      .then((data) => {
-        if (data.error) throw new Error(data.error);
-        const finalData = Array.isArray(data) ? data : [];
-        if (typeof window !== 'undefined') {
-          sessionStorage.setItem(`btc_data_${sheetName}`, JSON.stringify({ timestamp: Date.now(), data: finalData }));
-        }
-        return finalData;
-      })
-      .catch((err) => {
-        console.error(`API Error en ${sheetName}:`, err);
-        return [];
-      })
-      .finally(() => setTimeout(() => fetchCache.delete(sheetName), 1000));
+  try {
+    // Construir la URL correcta según si es estático o localizado
+    const url = isLocalized ? `${BASE_URL}/${lang}/${filename}?t=${now}` : `${BASE_URL}/${filename}?t=${now}`;
 
-    fetchCache.set(sheetName, promise);
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`Error HTTP: ${res.status}`);
+
+    const data = await res.json();
+    cache[cacheKey] = data;
+    cacheTimestamps[cacheKey] = now;
+    return data;
+  } catch (err) {
+    console.error(`Error obteniendo ${filename}:`, err);
+    return cache[cacheKey] || []; // Fallback a caché antigua o vacío
   }
-  return fetchCache.get(sheetName)!;
 }
 
 // ============================================================================
-// FETCHERS MASTICADOS (Optimizados para cada componente)
+// FETCHERS MASTICADOS
 // ============================================================================
 
+// ✅ ESTÁTICOS (isLocalized = false) -> Busca en: Commissions-web/portfolio.json
 export async function getSheetArtworks(limit: number = 50, offset: number = 0): Promise<ArtPiece[]> {
-  const data = await fetchSheetData('portfolio');
-  // Ordenado cronológicamente desde aquí
-  return data.sort((a, b) => parseInt(b.date) - parseInt(a.date)).slice(offset, offset + limit);
+  const data = await fetchJSONFile('portfolio.json', false);
+  return ((data as ArtPiece[]) || [])
+    .sort((a, b) => parseInt(b.date || '0') - parseInt(a.date || '0'))
+    .slice(offset, offset + limit);
 }
 
+// ✅ ESTÁTICOS (isLocalized = false) -> Busca en: Commissions-web/ych.json
+export async function getSheetYCH(): Promise<YCHPiece[]> {
+  const data = await fetchJSONFile('ych.json', false);
+  return ((data as YCHPiece[]) || []).filter((item) => item.title && item.filename);
+}
+
+// ✅ LOCALIZADOS (isLocalized = true) -> Busca en: Commissions-web/es/prices.json o /en/prices.json
 export async function getSheetPrices(): Promise<PricingTier[]> {
-  const data = await fetchSheetData('prices');
-  return data as PricingTier[];
+  return ((await fetchJSONFile('prices.json', true)) as PricingTier[]) || [];
 }
 
+// ✅ LOCALIZADOS (isLocalized = true) -> Busca en: Commissions-web/es/tos.json o /en/tos.json
 export async function getSheetTOS(): Promise<{
   startBlock: TOSItem | null;
   finalBlock: TOSItem | null;
   listItems: TOSItem[];
 }> {
-  const tos = await fetchSheetData('tos');
+  const data = ((await fetchJSONFile('tos.json', true)) as TOSItem[]) || [];
   return {
-    startBlock: tos.find((t: TOSItem) => t.type === 'S') || null,
-    finalBlock: tos.find((t: TOSItem) => t.type === 'F') || null,
-    listItems: tos.filter((t: TOSItem) => t.type === 'I'),
+    startBlock: data.find((t) => t.type === 'S') || null,
+    finalBlock: data.find((t) => t.type === 'F') || null,
+    listItems: data.filter((t) => t.type === 'I'),
   };
 }
 
-export async function getSheetYCH(): Promise<YCHPiece[]> {
-  const ychList = await fetchSheetData('ych');
-  return (ychList as YCHPiece[]).filter((item) => item.title && item.filename);
-}
-
-export async function getSheetGuidelines(): Promise<{
-  allowed: GuidelineItem[];
-  restricted: GuidelineItem[];
-}> {
-  const guidelines = await fetchSheetData('guidelines');
-  const items = guidelines as GuidelineItem[];
+// ✅ LOCALIZADOS (isLocalized = true) -> Busca en: Commissions-web/es/guidelines.json o /en/guidelines.json
+export async function getSheetGuidelines(): Promise<{ allowed: GuidelineItem[]; restricted: GuidelineItem[] }> {
+  const data = ((await fetchJSONFile('guidelines.json', true)) as GuidelineItem[]) || [];
   return {
-    allowed: items.filter((i) => i.type?.toUpperCase().trim() === 'DO'),
-    restricted: items.filter((i) => i.type?.toUpperCase().trim() === 'DONT'),
+    allowed: data.filter((i) => i.type?.toUpperCase().trim() === 'DO'),
+    restricted: data.filter((i) => i.type?.toUpperCase().trim() === 'DONT'),
   };
 }
