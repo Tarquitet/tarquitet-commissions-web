@@ -1,10 +1,10 @@
 {
   "pricing": {
-    "loading": "// Syncing Financial Base",
+    "loading": "Loading prices...",
     "ychTitle": "Pre-made",
     "ychTitleAccent": " Poses",
-    "ychDescription": "Don't have a specific composition in mind? No problem. Browse through these pre-designed bases (Your Character Here). Just pick a pose that catches your eye, and I'll tailor it to fit your character perfectly.",
-    "paymentWarning": "IMPORTANT: ONLY the following methods are valid for commission transactions"
+    "ychDescription": "Choose one of these ready-made poses, and I can adapt it for your character.",
+    "paymentWarning": "IMPORTANT: I only accept the payment methods listed below."
   },
   "pricingCarousel": {
     "example": "Example",

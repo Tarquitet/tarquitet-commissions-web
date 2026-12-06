@@ -1,10 +1,10 @@
 {
   "pricing": {
-    "loading": "// Sincronizando precios",
+    "loading": "Cargando precios...",
     "ychTitle": "Poses",
     "ychTitleAccent": " prediseñadas",
-    "ychDescription": "¿No tienes una composición específica en mente? No hay problema. Explora estas bases prediseñadas (Your Character Here). Elige la pose que más te guste y la adaptaré perfectamente a tu personaje.",
-    "paymentWarning": "IMPORTANTE: SOLO estos métodos son válidos para pagar comisiones"
+    "ychDescription": "Elige una de estas poses y la adapto a tu personaje.",
+    "paymentWarning": "IMPORTANTE: Solo acepto los métodos de pago que aparecen aquí."
   },
   "pricingCarousel": {
     "example": "Ejemplo",

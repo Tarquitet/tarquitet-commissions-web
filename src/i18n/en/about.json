@@ -2,21 +2,20 @@
   "heading": "Behind the Screen",
   "avatarAlt": "Tarquitet Wolfox Avatar",
   "tabs": ["The Wolfox", "My Process", "Multimedia Engineer"],
-  "titles": ["A Blended Aesthetic", "Versatility & Hand-Drawn Roots", "Design meets Code"],
+  "titles": ["My Wolfox", "How I work", "Art and code"],
   "paragraphs": [
     [
       "Hi! I'm Tarquitet, and the character representing me is my personal avatar: a Wolfox.",
       "My art style is a very specific hybrid. The core structure, linework, and facial expressions draw heavily from anime aesthetics, but the way I apply light, shadows, and highlights pushes the final result into a semi-realistic territory.",
-      "While my subjects are mostly anthropomorphic characters (which inherently brings a stylized or \"cartoon\" element), my goal is never to leave them flat. I aim to ground them using believable 3D volume and rendering techniques, giving these stylized characters a tangible, vibrant, and solid presence."
+      "I mostly draw anthropomorphic characters. I use light and shadow to give them a sense of volume."
     ],
     [
-      "My workflow is highly adaptable. Depending on the piece, I might use crisp flat colors, sharp cel-shading, or push all the way into that semi-realistic soft shading to build deep volumes. Because my rendering style shifts based on the character's needs, some have even wondered if my work is AI-generated.",
-      "The truth is simply that I love experimenting. Every illustration is 100% hand-drawn from a blank canvas. To ground my stylized anime proportions, I actively study and rely on real-life references for dynamic poses and complex lighting.",
-      "I believe in total transparency: while I sometimes use AI tools strictly to brainstorm dynamic poses or generate specific lighting references to study, the actual artwork is 100% hand-drawn. From the initial sketch on a blank canvas to the final painted brushstroke, there is no AI generation or tracing involved on the canvas itself. It's all about raw digital drafting, studying anatomy, and finding the perfect finish for each piece."
+      "My workflow is highly adaptable. Depending on the piece, I might use crisp flat colors, sharp cel-shading, or push all the way into that semi-realistic soft shading to build deep volumes.",
+      "Every illustration is 100% hand-drawn from a blank canvas. To ground my stylized anime proportions, I actively study and rely on real-life references for dynamic poses and complex lighting."
     ],
     [
       "Beyond the digital canvas, my formal background is in Multimedia Engineering. At heart, I balance both worlds: I am a designer and a programmer.",
-      "While I didn't write every single line of this website from absolute scratch, I assembled, designed, and customized this entire portfolio ecosystem. I thrive at the intersection of visual creativity and logical code."
+      "I enjoy working on both the creative side and the code behind it."
     ]
   ]
 }

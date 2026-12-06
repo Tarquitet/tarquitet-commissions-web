@@ -1,7 +1,7 @@
 {
   "loading": "Loading guidelines...",
   "noData": "No data found.",
-  "connectionError": "Connection error with database.",
+  "connectionError": "We couldn't load these details. Please try again later.",
   "draw": "I Draw",
   "dontDraw": "I Don't Draw"
 }
