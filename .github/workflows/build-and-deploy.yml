@@ -3,7 +3,11 @@ name: Build and Deploy to dist branch
 on:
   push:
     branches:
-      - backup-react # Cambia esto por tu rama principal si es otra
+      - backup-react
+
+# ✅ AGREGAR ESTO:
+permissions:
+  contents: write
 
 jobs:
   build:

@@ -44,7 +44,7 @@ export interface GuidelineItem {
 export const GOOGLE_FORM_URL = 'https://forms.gle/QLrFdUaHsva3t8Dg8';
 
 // URL Base usando jsDelivr (Evita el error 503 de GitHub Raw)
-const BASE_URL = 'https://cdn.jsdelivr.net/gh/Tarquitet/JSON-ServersData@main/Commissions-web';
+const BASE_URL = 'https://cdn.jsdelivr.net/gh/Tarquitet/JSON-ServersData@latest/Commissions-web';
 
 // Caché en memoria por tipo de archivo
 const cache: Record<string, any> = {};
