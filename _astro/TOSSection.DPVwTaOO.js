@@ -1,4 +1,4 @@
-import{j as e,g}from"./translations.BIXX0wcj.js";import{r as i}from"./index.CO9X3OiW.js";import{d as h}from"./sheets.BgMcIrfA.js";function v({lang:o}){const a=g(o),[c,x]=i.useState({startBlock:null,finalBlock:null,listItems:[]}),[p,m]=i.useState(!0);i.useEffect(()=>{h().then(t=>{x(t),m(!1)})},[]);const n=t=>t?t.replace(/\*\*(.*?)\*\*/g,'<strong class="text-brand-red font-black">$1</strong>').split(`
+import{j as e,g}from"./translations.D1WEUNFi.js";import{r as i}from"./index.CO9X3OiW.js";import{d as h}from"./sheets.BgMcIrfA.js";function v({lang:o}){const a=g(o),[c,x]=i.useState({startBlock:null,finalBlock:null,listItems:[]}),[p,m]=i.useState(!0);i.useEffect(()=>{h().then(t=>{x(t),m(!1)})},[]);const n=t=>t?t.replace(/\*\*(.*?)\*\*/g,'<strong class="text-brand-red font-black">$1</strong>').split(`
 `).map(s=>{const r=s.trim();return r.startsWith("-")?`<div class="flex gap-4 mb-3 items-start group/line">
                     <span class="text-brand-red font-black mt-0.5 opacity-50">/</span>
                     <p class="text-brand-light/80 leading-snug italic">${r.replace("-","").trim()}</p>
