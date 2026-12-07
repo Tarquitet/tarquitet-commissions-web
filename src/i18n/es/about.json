@@ -1,13 +1,12 @@
 {
-  "heading": "Detrás de la pantalla",
-  "avatarAlt": "Avatar Zorrolobo de Tarquitet",
-  "tabs": ["El Zorrolobo", "Mi proceso", "Ingeniero Multimedia"],
-  "titles": ["Mi Zorrolobo", "Cómo trabajo", "Arte y código"],
+  "heading": "Sobre Tarquitet",
+  "tabs": ["El artista", "Mi proceso", "Mi formación"],
+  "titles": ["Mi trabajo", "Cómo trabajo", "Arte y código"],
   "paragraphs": [
     [
-      "¡Hola! Soy Tarquitet, y el personaje que me representa es mi avatar personal: un Zorrolobo.",
-      "Mi estilo de arte es un híbrido muy específico. La estructura central, el entintado y las expresiones faciales se basan fuertemente en la estética del anime, pero la forma en que aplico luces, sombras y realces empuja el resultado final a un territorio semirrealista.",
-      "Dibujo sobre todo personajes antropomórficos. Uso luces y sombras para darles volumen."
+      "Soy Tarquitet, ilustrador digital especializado en personajes y creaciones originales.",
+      "Mi estilo combina la estructura y expresividad del anime con un manejo cuidadoso de luces, sombras y realces que acerca el resultado a un acabado semirrealista.",
+      "Trabajo principalmente con personajes antropomórficos y diseño cada pieza desde cero."
     ],
     [
       "Mi flujo de trabajo es muy adaptable. Dependiendo de la pieza, puedo usar colores planos nítidos, cel-shading afilado, o llevarlo hasta ese sombreado suave semirrealista para construir volúmenes profundos.",
